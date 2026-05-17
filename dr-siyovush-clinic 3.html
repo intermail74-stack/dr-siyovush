@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Siyovush — Stomatologiya</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #1a1a25;
+  --accent: #7c6af5;
+  --accent2: #a855f7;
+  --gold: #f0c060;
+  --gold2: #fde68a;
+  --white: #ffffff;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --border: rgba(255,255,255,0.08);
+  --success: #22d3a0;
+  --danger: #f87171;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* ANIMATED BG */
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.15;animation:float 8s ease-in-out infinite;}
+.orb1{width:500px;height:500px;background:var(--accent);top:-100px;left:-100px;animation-delay:0s;}
+.orb2{width:400px;height:400px;background:var(--accent2);bottom:-100px;right:-100px;animation-delay:3s;}
+.orb3{width:300px;height:300px;background:var(--gold);top:50%;left:50%;animation-delay:6s;}
+@keyframes float{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.05);}}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:rgba(10,10,15,0.8);border-bottom:1px solid var(--border);}
+.header-inner{max-width:1100px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.logo-mark{width:46px;height:46px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 20px rgba(124,106,245,0.4);}
+.logo-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--white);}
+.logo-sub{font-size:10px;color:var(--accent);letter-spacing:3px;text-transform:uppercase;}
+.header-right{display:flex;align-items:center;gap:16px;}
+.lang-switcher{display:flex;gap:4px;background:var(--surface2);border-radius:10px;padding:4px;}
+.lang-btn{padding:5px 12px;border:none;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:12px;font-weight:600;cursor:pointer;border-radius:7px;transition:all 0.2s;letter-spacing:1px;}
+.lang-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--white);}
+.header-info{display:flex;gap:16px;}
+.header-info span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;}
+
+/* HERO */
+.hero{position:relative;z-index:1;min-height:85vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 24px;}
+.hero-content{max-width:720px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,106,245,0.1);border:1px solid rgba(124,106,245,0.3);color:var(--accent);font-size:11px;letter-spacing:3px;text-transform:uppercase;padding:8px 20px;border-radius:30px;margin-bottom:32px;animation:fadeUp 0.6s ease;}
+.hero-badge span{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.5);}}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,7vw,80px);font-weight:700;line-height:1.1;margin-bottom:20px;animation:fadeUp 0.7s ease;}
+.hero h1 .line2{background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero p{font-size:17px;color:var(--muted);line-height:1.7;max-width:520px;margin:0 auto 40px;animation:fadeUp 0.8s ease;}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--white);padding:16px 36px;border-radius:50px;font-size:15px;font-weight:600;border:none;cursor:pointer;box-shadow:0 0 40px rgba(124,106,245,0.4);transition:all 0.3s;animation:fadeUp 0.9s ease;}
+.hero-cta:hover{transform:translateY(-3px);box-shadow:0 0 60px rgba(124,106,245,0.6);}
+.hero-stats{display:flex;justify-content:center;gap:48px;margin-top:60px;animation:fadeUp 1s ease;}
+.hero-stat .num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;background:linear-gradient(135deg,var(--white),var(--muted));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-stat .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-top:4px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* SERVICES */
+.services{position:relative;z-index:1;padding:80px 24px;}
+.services-inner{max-width:1100px;margin:0 auto;}
+.section-header{text-align:center;margin-bottom:52px;}
+.section-tag{display:inline-block;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+.section-header h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,48px);font-weight:700;color:var(--white);}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+.service-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px 22px;transition:all 0.3s;cursor:default;position:relative;overflow:hidden;}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,106,245,0.05),transparent);opacity:0;transition:opacity 0.3s;}
+.service-card:hover::before{opacity:1;}
+.service-card:hover{border-color:rgba(124,106,245,0.3);transform:translateY(-4px);}
+.service-icon{font-size:32px;margin-bottom:16px;}
+.service-card h4{font-size:14px;font-weight:600;color:var(--white);margin-bottom:8px;}
+.service-card p{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* BOOKING SECTION */
+.booking-section{position:relative;z-index:1;padding:80px 24px;}
+.booking-inner{max-width:900px;margin:0 auto;}
+
+/* TABS */
+.tabs{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:6px;margin-bottom:36px;gap:4px;}
+.tab-btn{flex:1;padding:13px;border:none;background:transparent;border-radius:12px;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--muted);transition:all 0.25s;letter-spacing:0.5px;}
+.tab-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--white);box-shadow:0 4px 20px rgba(124,106,245,0.4);}
+
+/* CARD */
+.glass-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:40px;backdrop-filter:blur(10px);}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+.form-group{display:flex;flex-direction:column;gap:8px;}
+.form-group label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;}
+.form-group input,.form-group select,.form-group textarea{
+  padding:13px 16px;border:1.5px solid var(--border);border-radius:12px;
+  font-family:'Inter',sans-serif;font-size:14px;color:var(--text);
+  background:var(--surface2);transition:all 0.2s;outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,106,245,0.15);
+}
+.form-group select option{background:var(--surface2);}
+textarea{resize:vertical;min-height:80px;}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:12px;margin:28px 0 20px;color:var(--muted);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* CALENDAR */
+.month-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.month-nav button{background:var(--surface2);border:1px solid var(--border);border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:16px;color:var(--text);transition:all 0.2s;}
+.month-nav button:hover{border-color:var(--accent);color:var(--accent);}
+.month-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--white);}
+.date-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+.day-lbl{text-align:center;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;padding:6px 0;letter-spacing:1px;}
+.date-btn{aspect-ratio:1;border:1.5px solid var(--border);border-radius:12px;background:var(--surface2);cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;color:var(--text);transition:all 0.2s;display:flex;align-items:center;justify-content:center;font-weight:500;}
+.date-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:rgba(124,106,245,0.1);}
+.date-btn.selected{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:var(--white);box-shadow:0 4px 16px rgba(124,106,245,0.4);}
+.date-btn.today{font-weight:800;color:var(--gold);}
+.date-btn:disabled{opacity:0.2;cursor:not-allowed;}
+.date-btn.other-month{opacity:0.25;}
+
+/* TIME SLOTS */
+.time-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+.time-btn{padding:10px 6px;border:1.5px solid var(--border);border-radius:10px;background:var(--surface2);cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;color:var(--text);transition:all 0.2s;text-align:center;}
+.time-btn:hover:not(.booked){border-color:var(--accent);color:var(--accent);}
+.time-btn.selected{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:var(--white);}
+.time-btn.booked{background:rgba(248,113,113,0.05);color:rgba(248,113,113,0.3);cursor:not-allowed;text-decoration:line-through;border-color:rgba(248,113,113,0.15);}
+
+/* DURATION */
+.dur-btns{display:flex;gap:8px;margin-top:8px;}
+.dur-btn{flex:1;padding:11px;border:1.5px solid var(--border);border-radius:10px;background:var(--surface2);cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;color:var(--muted);transition:all 0.2s;text-align:center;}
+.dur-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(124,106,245,0.1);}
+
+/* SUBMIT */
+.submit-btn{width:100%;padding:17px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--white);border:none;border-radius:14px;font-family:'Inter',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:28px;transition:all 0.3s;box-shadow:0 4px 24px rgba(124,106,245,0.35);letter-spacing:0.5px;}
+.submit-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 32px rgba(124,106,245,0.5);}
+.submit-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+
+/* ADMIN LOGIN */
+.admin-login{max-width:420px;margin:0 auto;text-align:center;}
+.admin-login .lock-icon{width:80px;height:80px;background:linear-gradient(135deg,var(--surface2),var(--surface));border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 24px;}
+.admin-login h3{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--white);margin-bottom:8px;}
+.admin-login p{color:var(--muted);font-size:14px;margin-bottom:28px;}
+.password-wrap{position:relative;}
+.password-wrap input{width:100%;padding:14px 48px 14px 18px;border:1.5px solid var(--border);border-radius:12px;font-family:'Inter',sans-serif;font-size:15px;color:var(--text);background:var(--surface2);outline:none;transition:all 0.2s;}
+.password-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,106,245,0.15);}
+.eye-btn{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px;color:var(--muted);}
+.login-btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--white);border:none;border-radius:12px;font-family:'Inter',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:16px;transition:all 0.3s;box-shadow:0 4px 20px rgba(124,106,245,0.35);}
+.login-btn:hover{transform:translateY(-2px);}
+.login-error{color:var(--danger);font-size:13px;margin-top:10px;display:none;}
+
+/* ADMIN PANEL */
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+.stat-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;position:relative;overflow:hidden;}
+.stat-box::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(135deg,var(--accent),var(--accent2));}
+.stat-box .snum{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--white);}
+.stat-box .slbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;}
+
+.admin-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;}
+.date-nav{display:flex;align-items:center;gap:12px;}
+.date-nav button{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 16px;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;color:var(--text);transition:all 0.2s;}
+.date-nav button:hover{border-color:var(--accent);color:var(--accent);}
+.date-label{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--white);}
+.admin-actions{display:flex;gap:10px;}
+.action-btn{padding:9px 16px;border:1px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;color:var(--text);transition:all 0.2s;}
+.action-btn:hover{border-color:var(--accent);color:var(--accent);}
+.action-btn.danger:hover{border-color:var(--danger);color:var(--danger);}
+
+.appt-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:20px;margin-bottom:12px;transition:all 0.2s;animation:slideIn 0.3s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px);}to{opacity:1;transform:translateX(0);}}
+.appt-card:hover{border-color:rgba(124,106,245,0.3);}
+.appt-time-box{background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:12px;padding:12px 16px;text-align:center;min-width:80px;box-shadow:0 4px 16px rgba(124,106,245,0.3);}
+.appt-time-box .time{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--white);}
+.appt-time-box .dur{font-size:10px;color:rgba(255,255,255,0.7);margin-top:2px;}
+.appt-info{flex:1;}
+.appt-info h4{font-size:16px;font-weight:600;color:var(--white);margin-bottom:6px;}
+.appt-info .phone{font-size:13px;color:var(--muted);margin-bottom:3px;}
+.appt-info .note{font-size:12px;color:rgba(100,116,139,0.7);}
+.appt-tag{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;background:rgba(124,106,245,0.15);color:var(--accent);border:1px solid rgba(124,106,245,0.25);margin-right:6px;}
+.del-btn{background:none;border:1px solid rgba(248,113,113,0.2);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--danger);font-size:16px;transition:all 0.2s;opacity:0.6;}
+.del-btn:hover{background:rgba(248,113,113,0.1);opacity:1;}
+
+.empty-box{text-align:center;padding:60px 20px;}
+.empty-box .eicon{font-size:52px;margin-bottom:16px;opacity:0.4;}
+.empty-box p{color:var(--muted);font-size:15px;}
+
+/* LOADER */
+.loader{display:flex;align-items:center;justify-content:center;padding:48px;}
+.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* SUCCESS MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);z-index:999;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:48px 40px;text-align:center;max-width:420px;width:100%;animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes popIn{from{opacity:0;transform:scale(0.8);}to{opacity:1;transform:scale(1);}}
+.modal-icon{width:88px;height:88px;background:linear-gradient(135deg,var(--success),#10b981);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 24px;box-shadow:0 0 40px rgba(34,211,160,0.3);}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--white);margin-bottom:12px;}
+.modal p{color:var(--muted);font-size:14px;margin-bottom:28px;line-height:1.7;}
+.modal-close{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--white);border:none;border-radius:12px;padding:14px 40px;font-family:'Inter',sans-serif;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(124,106,245,0.3);}
+
+/* FOOTER */
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:32px 24px;text-align:center;}
+footer p{color:var(--muted);font-size:13px;}
+footer span{color:var(--accent);}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .header-info{display:none;}
+  .hero{min-height:auto;padding:60px 20px;}
+  .hero-stats{gap:24px;}
+  .glass-card{padding:22px;}
+  .form-grid{grid-template-columns:1fr;}
+  .time-slots{grid-template-columns:repeat(4,1fr);}
+  .admin-stats{grid-template-columns:repeat(2,1fr);}
+  .appt-card{flex-wrap:wrap;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .date-grid{gap:3px;}
+  .date-btn{font-size:11px;}
+}
+@media(max-width:420px){
+  .time-slots{grid-template-columns:repeat(3,1fr);}
+  .hero-stats{flex-direction:column;gap:16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-mark">🦷</div>
+      <div>
+        <div class="logo-name">Dr. Siyovush</div>
+        <div class="logo-sub" id="h-sub">Stomatologiya</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('uz')">UZ</button>
+        <button class="lang-btn" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+      <div class="header-info">
+        <span>🕐 09:00–18:00</span>
+        <span>📅 <span id="h-days">Du–Sha</span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><span></span> <span id="hero-badge-text">Professional Stomatologiya</span></div>
+    <h1 id="hero-title">Sog'lom Tabassum<br><span class="line2">Sizning Hamkoringiz</span></h1>
+    <p id="hero-desc">Onlayn qabul orqali vaqtingizni tejang. Qulay sana va vaqtni tanlang — shifokoringiz siz uchun tayyor.</p>
+    <button class="hero-cta" onclick="document.getElementById('booking-sec').scrollIntoView({behavior:'smooth'})">
+      <span id="hero-cta-text">Qabul yozilish</span> →
+    </button>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">500+</div><div class="lbl" id="hs1">Mijozlar</div></div>
+      <div class="hero-stat"><div class="num">8+</div><div class="lbl" id="hs2">Yillik tajriba</div></div>
+      <div class="hero-stat"><div class="num">100%</div><div class="lbl" id="hs3">Kafolat</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="services-inner">
+    <div class="section-header">
+      <div class="section-tag" id="srv-tag">Xizmatlar</div>
+      <h2 id="srv-title">Bizning Xizmatlar</h2>
+    </div>
+    <div class="services-grid" id="services-grid"></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section" id="booking-sec">
+  <div class="booking-inner">
+    <div class="section-header">
+      <div class="section-tag" id="bk-tag">Online</div>
+      <h2 id="bk-title">Qabul Yozilish</h2>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-book" onclick="switchTab('booking')">📝 <span id="tab1-txt">Qabul</span></button>
+      <button class="tab-btn" id="tab-admin" onclick="switchTab('admin')">🔐 <span id="tab2-txt">Shifokor Paneli</span></button>
+    </div>
+
+    <!-- BOOKING FORM -->
+    <div id="booking-panel">
+      <div class="glass-card">
+        <div class="form-grid">
+          <div class="form-group">
+            <label id="lbl-name">Ism Familiya</label>
+            <input type="text" id="patient-name" placeholder="Alisher Karimov">
+          </div>
+          <div class="form-group">
+            <label id="lbl-phone">Telefon</label>
+            <input type="tel" id="patient-phone" placeholder="+998 90 000 00 00">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:20px">
+          <label id="lbl-service">Murojaat sababi</label>
+          <select id="service"></select>
+        </div>
+        <div class="form-group">
+          <label id="lbl-dur">Davomiyligi</label>
+          <div class="dur-btns">
+            <button class="dur-btn active" onclick="selDur(this,30)" id="dur30">30 min</button>
+            <button class="dur-btn" onclick="selDur(this,60)" id="dur60">1 <span id="dur-hour">soat</span></button>
+            <button class="dur-btn" onclick="selDur(this,90)">1.5 <span class="dur-hour-extra">soat</span></button>
+          </div>
+        </div>
+
+        <div class="divider"><span id="div-date">Sana tanlang</span></div>
+        <div class="month-nav">
+          <button onclick="changeMonth(-1)">‹</button>
+          <div class="month-name" id="month-label"></div>
+          <button onclick="changeMonth(1)">›</button>
+        </div>
+        <div class="date-grid" id="date-grid">
+          <div class="day-lbl" id="dl1">Du</div><div class="day-lbl" id="dl2">Se</div>
+          <div class="day-lbl" id="dl3">Ch</div><div class="day-lbl" id="dl4">Pa</div>
+          <div class="day-lbl" id="dl5">Ju</div><div class="day-lbl" id="dl6">Sh</div>
+          <div class="day-lbl" id="dl7">Ya</div>
+        </div>
+
+        <div class="divider"><span id="div-time">Vaqt tanlang</span></div>
+        <div id="time-slots-wrap"><p style="color:var(--muted);font-size:14px;text-align:center" id="time-hint">Avval sana tanlang</p></div>
+
+        <div class="form-group" style="margin-top:20px">
+          <label id="lbl-note">Izoh (ixtiyoriy)</label>
+          <textarea id="note" placeholder="..."></textarea>
+        </div>
+        <button class="submit-btn" id="submit-btn" onclick="submitBooking()">
+          <span id="submit-txt">✓ Qabulga yozilish</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div id="admin-login-panel" style="display:none">
+      <div class="glass-card">
+        <div class="admin-login">
+          <div class="lock-icon">🔐</div>
+          <h3 id="login-title">Shifokor Paneli</h3>
+          <p id="login-desc">Faqat ruxsat etilgan foydalanuvchilar uchun</p>
+          <div class="password-wrap">
+            <input type="password" id="pwd-input" placeholder="••••••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+            <button class="eye-btn" onclick="togglePwd()">👁</button>
+          </div>
+          <div class="login-error" id="login-error">❌ Parol noto'g'ri!</div>
+          <button class="login-btn" onclick="doLogin()" id="login-btn-txt">Kirish →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div id="admin-dashboard" style="display:none">
+      <div class="admin-stats" id="admin-stats"></div>
+      <div class="glass-card">
+        <div class="admin-nav">
+          <div class="date-nav">
+            <button onclick="adminDay(-1)">‹</button>
+            <div class="date-label" id="admin-date-lbl"></div>
+            <button onclick="adminDay(1)">›</button>
+          </div>
+          <div class="admin-actions">
+            <button class="action-btn" onclick="loadData(true)">🔄 <span id="refresh-txt">Yangilash</span></button>
+            <button class="action-btn danger" onclick="doLogout()">🚪 <span id="logout-txt">Chiqish</span></button>
+          </div>
+        </div>
+        <div id="appt-list"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>🦷 <span>Dr. Siyovush</span> Stomatologiya Klinikasi · <span id="footer-copy">Barcha huquqlar himoyalangan</span></p>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal">
+    <div class="modal-icon">✓</div>
+    <h3 id="modal-title">Muvaffaqiyatli!</h3>
+    <p id="modal-msg"></p>
+    <button class="modal-close" onclick="document.getElementById('success-modal').classList.remove('show')" id="modal-close-txt">Yopish</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  CONFIG
+// ══════════════════════════════════════════════
+const MASTER_KEY = '$2a$10$Z2GQsGQj7FERAdY1mvvNtuUXXohWCFa7630SPuYRXqzjtWsQUnsLO';
+const BIN_ID     = '6a08c0c1250b1311c35df15e';
+const ADMIN_PASS = 'Dr.Siyovush2024';
+const API        = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+const H          = {'Content-Type':'application/json','X-Master-Key':MASTER_KEY};
+
+// ══════════════════════════════════════════════
+//  TRANSLATIONS
+// ══════════════════════════════════════════════
+const T = {
+  uz: {
+    sub:'Stomatologiya', hdays:'Du–Sha',
+    badge:'Professional Stomatologiya',
+    title:'Sog\'lom Tabassum', title2:'Sizning Hamkoringiz',
+    desc:'Onlayn qabul orqali vaqtingizni tejang. Qulay sana va vaqtni tanlang.',
+    cta:'Qabul yozilish',
+    hs1:'Mijozlar', hs2:'Yillik tajriba', hs3:'Kafolat',
+    srvTag:'Xizmatlar', srvTitle:'Bizning Xizmatlar',
+    bkTag:'Online', bkTitle:'Qabul Yozilish',
+    tab1:'Qabul', tab2:'Shifokor Paneli',
+    lblName:'Ism Familiya', lblPhone:'Telefon', lblService:'Murojaat sababi',
+    lblDur:'Davomiyligi', durHour:'soat',
+    divDate:'Sana tanlang', divTime:'Vaqt tanlang',
+    lblNote:'Izoh (ixtiyoriy)', submitTxt:'✓ Qabulga yozilish',
+    timeHint:'Avval sana tanlang',
+    loginTitle:'Shifokor Paneli', loginDesc:'Faqat ruxsat etilgan foydalanuvchilar uchun',
+    loginBtn:'Kirish →', loginErr:'❌ Parol noto\'g\'ri!',
+    refreshTxt:'Yangilash', logoutTxt:'Chiqish',
+    modalTitle:'Muvaffaqiyatli!', modalClose:'Yopish',
+    footerCopy:'Barcha huquqlar himoyalangan',
+    days:['Du','Se','Ch','Pa','Ju','Sh','Ya'],
+    months:['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'],
+    weekdays:['Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba','Yakshanba'],
+    today:'Bugun',
+    services:[
+      {icon:'🦷',name:'Tish davolash',desc:'Zamonaviy usullar bilan og\'riqsiz davolash'},
+      {icon:'✨',name:'Tish oqlash',desc:'Professional tish oqlash xizmati'},
+      {icon:'🔬',name:'Profilaktika',desc:'Tish va milkni parvarish qilish'},
+      {icon:'👑',name:'Protezlash',desc:'Implant va protez o\'rnatish'},
+      {icon:'🧒',name:'Bolalar',desc:'Bolalar stomatologiyasi'},
+      {icon:'💎',name:'Ortodontiya',desc:'Tishlarni tekislash, breketlar'},
+    ],
+    serviceOpts:['Tish og\'rig\'i','Tish parvarishi','Tish oqlash','Protez/implant','Tish to\'ldirish','Bolalar stomatologiyasi','Boshqa'],
+    statLabels:['Bugungi qabullar','Haftalik','Jami','Bugun'],
+    emptyMsg:'Bu kun uchun qabul yo\'q',
+    confirmDel:'Bu qabulni o\'chirasizmi?',
+    saving:'⏳ Saqlanmoqda...', busySlot:'Bu vaqt band. Boshqa vaqt tanlang.',
+    modalMsg:(n,d,t,s,dur)=>`<strong>${n}</strong> — ${d}, soat ${t}<br>Xizmat: ${s} · ${dur} daqiqa<br><br>Klinikamizga xush kelibsiz! 🦷`,
+  },
+  ru: {
+    sub:'Стоматология', hdays:'Пн–Сб',
+    badge:'Профессиональная стоматология',
+    title:'Здоровая Улыбка', title2:'Ваш Партнёр',
+    desc:'Записывайтесь онлайн и экономьте время. Выберите удобную дату и время.',
+    cta:'Записаться',
+    hs1:'Пациентов', hs2:'Лет опыта', hs3:'Гарантия',
+    srvTag:'Услуги', srvTitle:'Наши Услуги',
+    bkTag:'Онлайн', bkTitle:'Запись на приём',
+    tab1:'Запись', tab2:'Панель врача',
+    lblName:'Имя и Фамилия', lblPhone:'Телефон', lblService:'Причина обращения',
+    lblDur:'Длительность', durHour:'час',
+    divDate:'Выберите дату', divTime:'Выберите время',
+    lblNote:'Примечание (необяз.)', submitTxt:'✓ Записаться',
+    timeHint:'Сначала выберите дату',
+    loginTitle:'Панель врача', loginDesc:'Только для авторизованных пользователей',
+    loginBtn:'Войти →', loginErr:'❌ Неверный пароль!',
+    refreshTxt:'Обновить', logoutTxt:'Выйти',
+    modalTitle:'Успешно!', modalClose:'Закрыть',
+    footerCopy:'Все права защищены',
+    days:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],
+    months:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
+    weekdays:['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'],
+    today:'Сегодня',
+    services:[
+      {icon:'🦷',name:'Лечение зубов',desc:'Безболезненное лечение современными методами'},
+      {icon:'✨',name:'Отбеливание',desc:'Профессиональное отбеливание зубов'},
+      {icon:'🔬',name:'Профилактика',desc:'Уход за зубами и дёснами'},
+      {icon:'👑',name:'Протезирование',desc:'Установка имплантов и протезов'},
+      {icon:'🧒',name:'Детская',desc:'Детская стоматология'},
+      {icon:'💎',name:'Ортодонтия',desc:'Выравнивание зубов, брекеты'},
+    ],
+    serviceOpts:['Зубная боль','Уход за зубами','Отбеливание','Протез/имплант','Пломба','Детская стоматология','Другое'],
+    statLabels:['Приёмов сегодня','За неделю','Всего','Сегодня'],
+    emptyMsg:'На этот день записей нет',
+    confirmDel:'Удалить эту запись?',
+    saving:'⏳ Сохранение...', busySlot:'Это время занято. Выберите другое.',
+    modalMsg:(n,d,t,s,dur)=>`<strong>${n}</strong> — ${d}, в ${t}<br>Услуга: ${s} · ${dur} мин<br><br>Ждём вас в нашей клинике! 🦷`,
+  },
+  en: {
+    sub:'Dental Clinic', hdays:'Mon–Sat',
+    badge:'Professional Dentistry',
+    title:'Healthy Smile,', title2:'Your Partner',
+    desc:'Book online and save time. Choose a convenient date and time for your visit.',
+    cta:'Book Appointment',
+    hs1:'Patients', hs2:'Years Exp.', hs3:'Guarantee',
+    srvTag:'Services', srvTitle:'Our Services',
+    bkTag:'Online', bkTitle:'Book Appointment',
+    tab1:'Booking', tab2:'Doctor Panel',
+    lblName:'Full Name', lblPhone:'Phone', lblService:'Reason for visit',
+    lblDur:'Duration', durHour:'hour',
+    divDate:'Select date', divTime:'Select time',
+    lblNote:'Note (optional)', submitTxt:'✓ Book Appointment',
+    timeHint:'Please select a date first',
+    loginTitle:'Doctor Panel', loginDesc:'Authorized personnel only',
+    loginBtn:'Login →', loginErr:'❌ Wrong password!',
+    refreshTxt:'Refresh', logoutTxt:'Logout',
+    modalTitle:'Success!', modalClose:'Close',
+    footerCopy:'All rights reserved',
+    days:['Mo','Tu','We','Th','Fr','Sa','Su'],
+    months:['January','February','March','April','May','June','July','August','September','October','November','December'],
+    weekdays:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
+    today:'Today',
+    services:[
+      {icon:'🦷',name:'Dental Treatment',desc:'Painless treatment with modern methods'},
+      {icon:'✨',name:'Teeth Whitening',desc:'Professional whitening service'},
+      {icon:'🔬',name:'Prevention',desc:'Teeth and gum care'},
+      {icon:'👑',name:'Prosthetics',desc:'Implants and prosthetics'},
+      {icon:'🧒',name:'Pediatric',desc:'Children\'s dentistry'},
+      {icon:'💎',name:'Orthodontics',desc:'Teeth alignment, braces'},
+    ],
+    serviceOpts:['Toothache','Dental checkup','Whitening','Prosthetics/implant','Filling','Pediatric dentistry','Other'],
+    statLabels:['Today\'s appts','This week','Total','Today'],
+    emptyMsg:'No appointments for this day',
+    confirmDel:'Delete this appointment?',
+    saving:'⏳ Saving...', busySlot:'This time is taken. Please choose another.',
+    modalMsg:(n,d,t,s,dur)=>`<strong>${n}</strong> — ${d} at ${t}<br>Service: ${s} · ${dur} min<br><br>We look forward to seeing you! 🦷`,
+  }
+};
+
+let lang = 'uz';
+let appointments = [];
+let selectedDate=null, selectedTime=null, selectedDuration=30;
+let currentMonth=new Date(), adminViewDate=new Date();
+let isLoggedIn=false;
+
+// ══════════════════════════════════════════════
+//  LANG
+// ══════════════════════════════════════════════
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach((b,i)=>b.classList.toggle('active',['uz','ru','en'][i]===l));
+  applyLang();
+}
+
+function applyLang(){
+  const t=T[lang];
+  document.getElementById('h-sub').textContent=t.sub;
+  document.getElementById('h-days').textContent=t.hdays;
+  document.getElementById('hero-badge-text').textContent=t.badge;
+  document.getElementById('hero-title').innerHTML=t.title+'<br><span class="line2">'+t.title2+'</span>';
+  document.getElementById('hero-desc').textContent=t.desc;
+  document.getElementById('hero-cta-text').textContent=t.cta;
+  document.getElementById('hs1').textContent=t.hs1;
+  document.getElementById('hs2').textContent=t.hs2;
+  document.getElementById('hs3').textContent=t.hs3;
+  document.getElementById('srv-tag').textContent=t.srvTag;
+  document.getElementById('srv-title').textContent=t.srvTitle;
+  document.getElementById('bk-tag').textContent=t.bkTag;
+  document.getElementById('bk-title').textContent=t.bkTitle;
+  document.getElementById('tab1-txt').textContent=t.tab1;
+  document.getElementById('tab2-txt').textContent=t.tab2;
+  document.getElementById('lbl-name').textContent=t.lblName;
+  document.getElementById('lbl-phone').textContent=t.lblPhone;
+  document.getElementById('lbl-service').textContent=t.lblService;
+  document.getElementById('lbl-dur').textContent=t.lblDur;
+  document.querySelectorAll('.dur-hour-extra').forEach(el=>el.textContent=t.durHour);
+  document.getElementById('dur-hour').textContent=t.durHour;
+  document.getElementById('div-date').textContent=t.divDate;
+  document.getElementById('div-time').textContent=t.divTime;
+  document.getElementById('lbl-note').textContent=t.lblNote;
+  document.getElementById('submit-txt').textContent=t.submitTxt;
+  document.getElementById('time-hint').textContent=t.timeHint;
+  document.getElementById('login-title').textContent=t.loginTitle;
+  document.getElementById('login-desc').textContent=t.loginDesc;
+  document.getElementById('login-btn-txt').textContent=t.loginBtn;
+  document.getElementById('login-error').textContent=t.loginErr;
+  document.getElementById('refresh-txt').textContent=t.refreshTxt;
+  document.getElementById('logout-txt').textContent=t.logoutTxt;
+  document.getElementById('modal-title').textContent=t.modalTitle;
+  document.getElementById('modal-close-txt').textContent=t.modalClose;
+  document.getElementById('footer-copy').textContent=t.footerCopy;
+  // day labels
+  ['dl1','dl2','dl3','dl4','dl5','dl6','dl7'].forEach((id,i)=>document.getElementById(id).textContent=t.days[i]);
+  // services
+  const sg=document.getElementById('services-grid');
+  sg.innerHTML='';
+  t.services.forEach(s=>{
+    sg.innerHTML+=`<div class="service-card"><div class="service-icon">${s.icon}</div><h4>${s.name}</h4><p>${s.desc}</p></div>`;
+  });
+  // service select
+  const sel=document.getElementById('service');
+  const cur=sel.value;
+  sel.innerHTML='<option value="">— '+t.lblService+' —</option>';
+  t.serviceOpts.forEach(o=>sel.innerHTML+=`<option${cur===o?' selected':''}>${o}</option>`);
+  // calendar
+  buildCalendar();
+  renderTimeSlots();
+  if(isLoggedIn) renderAdmin();
+}
+
+// ══════════════════════════════════════════════
+//  API
+// ══════════════════════════════════════════════
+async function loadData(spin){
+  if(spin) document.getElementById('appt-list').innerHTML='<div class="loader"><div class="spinner"></div></div>';
+  try{
+    const r=await fetch(API+'/latest',{headers:H});
+    const d=await r.json();
+    appointments=d.record?.appointments||[];
+  }catch(e){console.error(e);}
+  renderTimeSlots();
+  if(isLoggedIn) renderAdmin();
+}
+
+async function saveData(){
+  await fetch(API,{method:'PUT',headers:H,body:JSON.stringify({appointments})});
+}
+
+// ══════════════════════════════════════════════
+//  TABS
+// ══════════════════════════════════════════════
+function switchTab(tab){
+  document.getElementById('tab-book').classList.toggle('active',tab==='booking');
+  document.getElementById('tab-admin').classList.toggle('active',tab==='admin');
+  document.getElementById('booking-panel').style.display=tab==='booking'?'block':'none';
+  if(tab==='admin'){
+    document.getElementById('admin-login-panel').style.display=isLoggedIn?'none':'block';
+    document.getElementById('admin-dashboard').style.display=isLoggedIn?'block':'none';
+    if(isLoggedIn) loadData(true);
+  } else {
+    document.getElementById('admin-login-panel').style.display='none';
+    document.getElementById('admin-dashboard').style.display='none';
+  }
+}
+
+// ══════════════════════════════════════════════
+//  AUTH
+// ══════════════════════════════════════════════
+function doLogin(){
+  const v=document.getElementById('pwd-input').value;
+  if(v===ADMIN_PASS){
+    isLoggedIn=true;
+    document.getElementById('login-error').style.display='none';
+    document.getElementById('admin-login-panel').style.display='none';
+    document.getElementById('admin-dashboard').style.display='block';
+    document.getElementById('pwd-input').value='';
+    loadData(true);
+  } else {
+    document.getElementById('login-error').style.display='block';
+    document.getElementById('pwd-input').value='';
+    document.getElementById('pwd-input').focus();
+  }
+}
+
+function doLogout(){
+  isLoggedIn=false;
+  document.getElementById('admin-dashboard').style.display='none';
+  document.getElementById('admin-login-panel').style.display='block';
+  switchTab('booking');
+  document.getElementById('tab-book').classList.add('active');
+  document.getElementById('tab-admin').classList.remove('active');
+}
+
+function togglePwd(){
+  const inp=document.getElementById('pwd-input');
+  inp.type=inp.type==='password'?'text':'password';
+}
+
+// ══════════════════════════════════════════════
+//  CALENDAR
+// ══════════════════════════════════════════════
+function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dispDate(ds){
+  const t=T[lang];
+  const d=new Date(ds+'T00:00:00');
+  return t.weekdays[(d.getDay()+6)%7]+', '+d.getDate()+' '+t.months[d.getMonth()];
+}
+
+function buildCalendar(){
+  const t=T[lang];
+  const grid=document.getElementById('date-grid');
+  while(grid.children.length>7) grid.removeChild(grid.lastChild);
+  const yr=currentMonth.getFullYear(),mo=currentMonth.getMonth();
+  document.getElementById('month-label').textContent=t.months[mo]+' '+yr;
+  const first=new Date(yr,mo,1),startDow=(first.getDay()+6)%7;
+  const dim=new Date(yr,mo+1,0).getDate(),dip=new Date(yr,mo,0).getDate();
+  const today=new Date();today.setHours(0,0,0,0);
+  for(let i=0;i<startDow;i++) grid.appendChild(mkBtn(dip-startDow+1+i,true,true));
+  for(let d=1;d<=dim;d++){
+    const date=new Date(yr,mo,d),isSun=date.getDay()===0,isPast=date<today;
+    const isToday=date.toDateString()===today.toDateString(),ds=fmt(date);
+    const btn=mkBtn(d,false,isPast||isSun);
+    if(isToday) btn.classList.add('today');
+    if(selectedDate===ds) btn.classList.add('selected');
+    if(!isPast&&!isSun) btn.onclick=()=>pickDate(ds,btn);
+    grid.appendChild(btn);
+  }
+  const rem=(7-(startDow+dim)%7)%7;
+  for(let d=1;d<=rem;d++) grid.appendChild(mkBtn(d,true,true));
+}
+
+function mkBtn(day,other,dis){
+  const b=document.createElement('button');
+  b.className='date-btn'+(other?' other-month':'');
+  b.textContent=day;b.disabled=dis;return b;
+}
+
+function pickDate(ds,btn){
+  selectedDate=ds;selectedTime=null;
+  document.querySelectorAll('.date-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  renderTimeSlots();
+}
+
+function changeMonth(dir){currentMonth.setMonth(currentMonth.getMonth()+dir);buildCalendar();}
+
+// ══════════════════════════════════════════════
+//  TIME SLOTS
+// ══════════════════════════════════════════════
+function renderTimeSlots(){
+  const t=T[lang];
+  const w=document.getElementById('time-slots-wrap');
+  if(!selectedDate){
+    w.innerHTML=`<p style="color:var(--muted);font-size:14px;text-align:center" id="time-hint">${t.timeHint}</p>`;
+    return;
+  }
+  const booked=appointments.filter(a=>a.date===selectedDate).map(a=>a.time);
+  const slots=[];
+  for(let h=9;h<18;h++) for(let m=0;m<60;m+=30) slots.push(`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`);
+  w.innerHTML='<div class="time-slots" id="time-slots"></div>';
+  const g=document.getElementById('time-slots');
+  slots.forEach(sl=>{
+    const ok=!booked.includes(sl);
+    const b=document.createElement('button');
+    b.className='time-btn'+(ok?'':' booked');
+    b.textContent=sl;b.disabled=!ok;
+    if(ok) b.onclick=()=>{selectedTime=sl;document.querySelectorAll('.time-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');};
+    if(selectedTime===sl) b.classList.add('selected');
+    g.appendChild(b);
+  });
+}
+
+function selDur(btn,mins){
+  selectedDuration=mins;
+  document.querySelectorAll('.dur-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ══════════════════════════════════════════════
+//  SUBMIT
+// ══════════════════════════════════════════════
+async function submitBooking(){
+  const t=T[lang];
+  const name=document.getElementById('patient-name').value.trim();
+  const phone=document.getElementById('patient-phone').value.trim();
+  const service=document.getElementById('service').value;
+  const note=document.getElementById('note').value.trim();
+  if(!name||!phone||!service||!selectedDate||!selectedTime){
+    alert(lang==='uz'?'Barcha maydonlarni to\'ldiring':lang==='ru'?'Заполните все поля':'Please fill in all fields');
+    return;
+  }
+  const btn=document.getElementById('submit-btn');
+  btn.disabled=true;document.getElementById('submit-txt').textContent=t.saving;
+  await loadData(false);
+  if(appointments.find(a=>a.date===selectedDate&&a.time===selectedTime)){
+    alert(t.busySlot);renderTimeSlots();
+    btn.disabled=false;document.getElementById('submit-txt').textContent=t.submitTxt;return;
+  }
+  appointments.push({id:Date.now(),name,phone,service,note,date:selectedDate,time:selectedTime,duration:selectedDuration,lang});
+  await saveData();
+  btn.disabled=false;document.getElementById('submit-txt').textContent=t.submitTxt;
+  document.getElementById('modal-msg').innerHTML=t.modalMsg(name,dispDate(selectedDate),selectedTime,service,selectedDuration);
+  document.getElementById('success-modal').classList.add('show');
+  document.getElementById('patient-name').value='';
+  document.getElementById('patient-phone').value='';
+  document.getElementById('service').value='';
+  document.getElementById('note').value='';
+  selectedTime=null;renderTimeSlots();
+}
+
+// ══════════════════════════════════════════════
+//  ADMIN
+// ══════════════════════════════════════════════
+function renderAdmin(){
+  const t=T[lang];
+  const ds=fmt(adminViewDate),today=fmt(new Date());
+  const isToday=ds===today;
+  document.getElementById('admin-date-lbl').textContent=(isToday?t.today+' — ':'')+dispDate(ds);
+
+  const dayA=appointments.filter(a=>a.date===ds).sort((a,b)=>a.time.localeCompare(b.time));
+  const todayA=appointments.filter(a=>a.date===today);
+  const now=new Date(),weekAgo=new Date(now);weekAgo.setDate(now.getDate()-7);
+  const weekA=appointments.filter(a=>new Date(a.date+'T00:00:00')>=weekAgo);
+
+  document.getElementById('admin-stats').innerHTML=`
+    <div class="stat-box"><div class="snum">${dayA.length}</div><div class="slbl">${t.statLabels[0]}</div></div>
+    <div class="stat-box"><div class="snum">${weekA.length}</div><div class="slbl">${t.statLabels[1]}</div></div>
+    <div class="stat-box"><div class="snum">${appointments.length}</div><div class="slbl">${t.statLabels[2]}</div></div>
+    <div class="stat-box"><div class="snum">${todayA.length}</div><div class="slbl">${t.statLabels[3]}</div></div>
+  `;
+
+  const list=document.getElementById('appt-list');
+  if(!dayA.length){list.innerHTML=`<div class="empty-box"><div class="eicon">📅</div><p>${t.emptyMsg}</p></div>`;return;}
+  list.innerHTML='';
+  dayA.forEach(a=>{
+    const c=document.createElement('div');
+    c.className='appt-card';
+    c.innerHTML=`
+      <div class="appt-time-box">
+        <div class="time">${a.time}</div>
+        <div class="dur">${a.duration} min</div>
+      </div>
+      <div class="appt-info">
+        <h4>${a.name}</h4>
+        <div class="phone">📞 ${a.phone}</div>
+        ${a.note?`<div class="note">💬 ${a.note}</div>`:''}
+        <div style="margin-top:8px"><span class="appt-tag">${a.service}</span></div>
+      </div>
+      <button class="del-btn" onclick="delAppt(${a.id})" title="Delete">🗑</button>
+    `;
+    list.appendChild(c);
+  });
+}
+
+async function delAppt(id){
+  const t=T[lang];
+  if(!confirm(t.confirmDel)) return;
+  appointments=appointments.filter(a=>a.id!==id);
+  await saveData();renderAdmin();
+}
+
+function adminDay(dir){adminViewDate.setDate(adminViewDate.getDate()+dir);renderAdmin();}
+
+// ══════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════
+applyLang();
+loadData(false);
+</script>
+</body>
+</html>
